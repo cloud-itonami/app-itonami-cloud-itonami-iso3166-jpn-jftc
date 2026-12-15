@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-jpn-jftc
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.jftcantitrustcompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-jpn-jftc")
+  (:iri-base "https://itonami.cloud/ns/jftc-antitrust-compliance#")
+
+  (class :jftc-antitrust-compliance/ComplianceOperator
+    (:extends [:kotoba/Resource])
+    (:implements [:jftc-antitrust-compliance/DomainGovernedArtifact])
+    (:primary-key :jftc-antitrust-compliance/entityId)
+    (:required [:jftc-antitrust-compliance/entityId :jftc-antitrust-compliance/legalName :jftc-antitrust-compliance/incorporationDate :jftc-antitrust-compliance/iso3166Code :jftc-antitrust-compliance/priorFilingCount :jftc-antitrust-compliance/activeComplianceStatus])
+    (:invariant "The governor must be an independent entity with no financial interest in the operator under review, ensuring impartial enforcement of the An")
+    (:meaning "Governor"))
+
+  (class :jftc-antitrust-compliance/AntitrustRegulation
+    (:extends [:kotoba/Resource])
+    (:implements [:jftc-antitrust-compliance/DomainGovernedArtifact])
+    (:primary-key :jftc-antitrust-compliance/regulationId)
+    (:required [:jftc-antitrust-compliance/regulationId :jftc-antitrust-compliance/regulationName :jftc-antitrust-compliance/effectiveDate :jftc-antitrust-compliance/enforcementSeverity :jftc-antitrust-compliance/isBidRiggingRelated :jftc-antitrust-compliance/lastAmendmentDate])
+    (:invariant "Any policy governing bid-rigging prevention must reference the specific article of the Antimonopoly Act (私的独占の禁止及び公正取引の確保に関する法律) it enforces")
+    (:meaning "Policy"))
+
+  (class :jftc-antitrust-compliance/ComplianceAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:jftc-antitrust-compliance/DomainGovernedArtifact])
+    (:primary-key :jftc-antitrust-compliance/assessmentId)
+    (:required [:jftc-antitrust-compliance/assessmentId :jftc-antitrust-compliance/assessmentDate :jftc-antitrust-compliance/overallRiskScore :jftc-antitrust-compliance/findingsCount :jftc-antitrust-compliance/isRemediationRequired :jftc-antitrust-compliance/assessmentNotes :jftc-antitrust-compliance/entityId :jftc-antitrust-compliance/contractId])
+    (:invariant "Subcontract fairness standards must align with payment-delay thresholds defined in the Subcontract Act (下請代金支払遅延等防止法).")
+    (:meaning "Standard"))
+
+  (class :jftc-antitrust-compliance/ProcurementContract
+    (:extends [:kotoba/Resource])
+    (:implements [:jftc-antitrust-compliance/DomainGovernedArtifact])
+    (:primary-key :jftc-antitrust-compliance/contractId)
+    (:required [:jftc-antitrust-compliance/contractId :jftc-antitrust-compliance/contractTitle :jftc-antitrust-compliance/awardingAgency :jftc-antitrust-compliance/contractValue :jftc-antitrust-compliance/awardDate :jftc-antitrust-compliance/isSubcontracted])
+    (:invariant "Every compliance finding must be backed by at least one immutable audit ledger entry with a verifiable timestamp.")
+    (:meaning "Evidence"))
+
+  (class :jftc-antitrust-compliance/ComplianceFinding
+    (:extends [:kotoba/Resource])
+    (:implements [:jftc-antitrust-compliance/DomainGovernedArtifact])
+    (:primary-key :jftc-antitrust-compliance/findingId)
+    (:required [:jftc-antitrust-compliance/findingId :jftc-antitrust-compliance/findingCategory :jftc-antitrust-compliance/severityLevel :jftc-antitrust-compliance/identifiedDate :jftc-antitrust-compliance/isResolved :jftc-antitrust-compliance/evidenceReference :jftc-antitrust-compliance/assessmentId :jftc-antitrust-compliance/regulationId])
+    (:invariant "An operator is eligible for compliance navigation only if it is already incorporated and holds a valid ISO 3166 JPN jurisdiction code.")
+    (:meaning "Rule"))
+
+  (class :jftc-antitrust-compliance/RemediationPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:jftc-antitrust-compliance/DomainGovernedArtifact])
+    (:primary-key :jftc-antitrust-compliance/remediationId)
+    (:required [:jftc-antitrust-compliance/remediationId :jftc-antitrust-compliance/planTitle :jftc-antitrust-compliance/targetCompletionDate :jftc-antitrust-compliance/stepsCount :jftc-antitrust-compliance/isCompleted :jftc-antitrust-compliance/assignedGovernor :jftc-antitrust-compliance/findingId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A corrective action plan to address compliance findings and restore regulatory adherence."))
+
+  (relation :jftc-antitrust-compliance/operatorAssessment
+    (:from :jftc-antitrust-compliance/ComplianceOperator)
+    (:to :jftc-antitrust-compliance/ComplianceAssessment)
+    (:foreign-key :jftc-antitrust-compliance/entityId))
+
+  (relation :jftc-antitrust-compliance/assessmentFinding
+    (:from :jftc-antitrust-compliance/ComplianceAssessment)
+    (:to :jftc-antitrust-compliance/ComplianceFinding)
+    (:foreign-key :jftc-antitrust-compliance/assessmentId))
+
+  (relation :jftc-antitrust-compliance/findingRemediation
+    (:from :jftc-antitrust-compliance/ComplianceFinding)
+    (:to :jftc-antitrust-compliance/RemediationPlan)
+    (:foreign-key :jftc-antitrust-compliance/findingId))
+
+  (relation :jftc-antitrust-compliance/contractAssessment
+    (:from :jftc-antitrust-compliance/ProcurementContract)
+    (:to :jftc-antitrust-compliance/ComplianceAssessment)
+    (:foreign-key :jftc-antitrust-compliance/contractId))
+
+  (relation :jftc-antitrust-compliance/regulationFinding
+    (:from :jftc-antitrust-compliance/AntitrustRegulation)
+    (:to :jftc-antitrust-compliance/ComplianceFinding)
+    (:foreign-key :jftc-antitrust-compliance/regulationId))
+
+  (action :jftc-antitrust-compliance/initiate-compliance-assessment
+    (:target :jftc-antitrust-compliance/ComplianceAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new compliance assessment for an operator against applicable antitrust regulations."))
+
+  (action :jftc-antitrust-compliance/record-compliance-finding
+    (:target :jftc-antitrust-compliance/ComplianceFinding)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a new finding identified during an active compliance assessment."))
+
+  (action :jftc-antitrust-compliance/generate-remediation-plan
+    (:target :jftc-antitrust-compliance/RemediationPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produces a corrective action plan to address one or more open compliance findings."))
+
+  (action :jftc-antitrust-compliance/resolve-compliance-finding
+    (:target :jftc-antitrust-compliance/ComplianceFinding)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a compliance finding as resolved after verified remediation."))
+
+  (action :jftc-antitrust-compliance/register-procurement-contract
+    (:target :jftc-antitrust-compliance/ProcurementContract)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new public-sector procurement contract for compliance monitoring."))
+
+)

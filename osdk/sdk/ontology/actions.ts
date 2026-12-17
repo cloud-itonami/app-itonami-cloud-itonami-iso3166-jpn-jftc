@@ -1,5 +1,3 @@
-export { generateRemediationPlan } from './actions/generateRemediationPlan.js';
-export { initiateComplianceAssessment } from './actions/initiateComplianceAssessment.js';
-export { recordComplianceFinding } from './actions/recordComplianceFinding.js';
-export { registerProcurementContract } from './actions/registerProcurementContract.js';
-export { resolveComplianceFinding } from './actions/resolveComplianceFinding.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

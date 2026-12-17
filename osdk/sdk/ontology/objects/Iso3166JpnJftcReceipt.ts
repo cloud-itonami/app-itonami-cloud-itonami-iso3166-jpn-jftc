@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ComplianceFinding } from './ComplianceFinding.js';
+import type { Iso3166JpnJftcSchemeEntry } from './Iso3166JpnJftcSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RemediationPlan {
+export namespace Iso3166JpnJftcReceipt {
   export type PropertyKeys =
-    | 'assignedGovernor'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'findingId'
     | 'governanceStatus'
-    | 'isCompleted'
-    | 'planTitle'
-    | 'remediationId'
-    | 'stepsCount'
-    | 'targetCompletionDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly addressedBy: $SingleLinkAccessor<ComplianceFinding>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166JpnJftcSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedGovernor'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignedGovernor: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,45 +64,45 @@ export namespace RemediationPlan {
     /**
      *   property status: active
      *
-     *   display name: 'FindingId'
-     */
-    readonly findingId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsCompleted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCompleted: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlanTitle'
+     *   display name: 'ReceiptId'
      */
-    readonly planTitle: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RemediationId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly remediationId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StepsCount'
+     *   display name: 'RootCid'
      */
-    readonly stepsCount: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetCompletionDate'
+     *   display name: 'SchemeEntryId'
      */
-    readonly targetCompletionDate: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace RemediationPlan {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RemediationPlan, RemediationPlan.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166JpnJftcReceipt, Iso3166JpnJftcReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RemediationPlan.Props = keyof RemediationPlan.Props,
-  > = $Osdk.Instance<RemediationPlan, OPTIONS, K>;
+    K extends keyof Iso3166JpnJftcReceipt.Props = keyof Iso3166JpnJftcReceipt.Props,
+  > = $Osdk.Instance<Iso3166JpnJftcReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RemediationPlan.Props = keyof RemediationPlan.Props,
+    K extends keyof Iso3166JpnJftcReceipt.Props = keyof Iso3166JpnJftcReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RemediationPlan extends $ObjectTypeDefinition {
+export interface Iso3166JpnJftcReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RemediationPlan';
-  primaryKeyApiName: 'remediationId';
+  apiName: 'Iso3166JpnJftcReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RemediationPlan.ObjectSet;
-    props: RemediationPlan.Props;
-    linksType: RemediationPlan.Links;
-    strictProps: RemediationPlan.StrictProps;
-    requiredProps: 'remediationId';
-    apiName: 'RemediationPlan';
-    description: 'A corrective action plan to address compliance findings and restore regulatory adherence.';
-    displayName: 'Remediation Plan';
+    objectSet: Iso3166JpnJftcReceipt.ObjectSet;
+    props: Iso3166JpnJftcReceipt.Props;
+    linksType: Iso3166JpnJftcReceipt.Links;
+    strictProps: Iso3166JpnJftcReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166JpnJftcReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-JPN-JFTC.';
+    displayName: 'ISO3166-JPN-JFTC Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface RemediationPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      addressedBy: $ObjectMetadata.Link<ComplianceFinding, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166JpnJftcSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'remediationId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedGovernor'
+       *   display name: 'CanonicalTargetId'
        */
-      assignedGovernor: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,45 +199,45 @@ export interface RemediationPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FindingId'
-       */
-      findingId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsCompleted'
+       *   display name: 'OntologyVerificationState'
        */
-      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlanTitle'
+       *   display name: 'ReceiptId'
        */
-      planTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RemediationId'
+       *   display name: 'RepositoryAnchorId'
        */
-      remediationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StepsCount'
+       *   display name: 'RootCid'
        */
-      stepsCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetCompletionDate'
+       *   display name: 'SchemeEntryId'
        */
-      targetCompletionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface RemediationPlan extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RemediationPlan';
+    rid: 'ri.Iso3166JpnJftcReceipt';
     status: 'ACTIVE';
-    titleProperty: 'remediationId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RemediationPlan = {
+export const Iso3166JpnJftcReceipt = {
   type: 'object',
-  apiName: 'RemediationPlan',
+  apiName: 'Iso3166JpnJftcReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'remediationId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RemediationPlan',
+    rid: 'ri.Iso3166JpnJftcReceipt',
   },
-} satisfies RemediationPlan & { internalDoNotUseMetadata: { rid: string } } as RemediationPlan;
+} satisfies Iso3166JpnJftcReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166JpnJftcReceipt;

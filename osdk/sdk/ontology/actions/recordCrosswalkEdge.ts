@@ -8,11 +8,17 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace resolveComplianceFinding {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assessmentId: {
-      displayName: 'AssessmentId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -23,32 +29,20 @@ export namespace resolveComplianceFinding {
       nullable: false;
       type: 'timestamp';
     };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    evidenceReference: {
-      displayName: 'EvidenceReference';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    findingCategory: {
-      displayName: 'FindingCategory';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    findingId: {
-      displayName: 'FindingId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,29 +53,35 @@ export namespace resolveComplianceFinding {
       nullable: false;
       type: 'string';
     };
-    identifiedDate: {
-      displayName: 'IdentifiedDate';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
-    isResolved: {
-      displayName: 'IsResolved';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    regulationId: {
-      displayName: 'RegulationId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    severityLevel: {
-      displayName: 'SeverityLevel';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -98,32 +98,32 @@ export namespace resolveComplianceFinding {
   };
 
   /**
-   * Marks a compliance finding as resolved after verified remediation.
+   * Record a verified crosswalk edge from ISO3166-JPN-JFTC.
    */
   export interface Params {
-    readonly assessmentId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
-    readonly evidenceReference?: ActionParam.PrimitiveType<'string'> | null;
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly findingCategory: ActionParam.PrimitiveType<'string'>;
-
-    readonly findingId: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly identifiedDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly isResolved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly regulationId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly severityLevel: ActionParam.PrimitiveType<'integer'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +133,70 @@ export namespace resolveComplianceFinding {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a compliance finding as resolved after verified remediation.
+     * Record a verified crosswalk edge from ISO3166-JPN-JFTC.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: resolveComplianceFinding.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<resolveComplianceFinding.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Marks a compliance finding as resolved after verified remediation.
+ * Record a verified crosswalk edge from ISO3166-JPN-JFTC.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [assessmentId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [evidenceReference]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} findingCategory
- * @param {ActionParam.PrimitiveType<"string">} findingId
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} identifiedDate
- * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
- * @param {ActionParam.PrimitiveType<"string">} [regulationId]
- * @param {ActionParam.PrimitiveType<"integer">} severityLevel
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface resolveComplianceFinding extends ActionDefinition<resolveComplianceFinding.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'resolveComplianceFinding';
-    description: 'Marks a compliance finding as resolved after verified remediation.';
-    displayName: 'Resolve Compliance Finding';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISO3166-JPN-JFTC.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      ComplianceFinding: {
+      Iso3166JpnJftcCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: resolveComplianceFinding.ParamsDefinition;
-    rid: 'ri.action.resolve-compliance-finding';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'resolve-compliance-finding';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: resolveComplianceFinding.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'resolveComplianceFinding';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'resolve-compliance-finding';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const resolveComplianceFinding: resolveComplianceFinding = {
-  apiName: 'resolveComplianceFinding',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'resolve-compliance-finding',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

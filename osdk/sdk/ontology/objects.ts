@@ -1,6 +1,6 @@
-export { AntitrustRegulation } from './objects/AntitrustRegulation.js';
-export { ComplianceAssessment } from './objects/ComplianceAssessment.js';
-export { ComplianceFinding } from './objects/ComplianceFinding.js';
-export { ComplianceOperator } from './objects/ComplianceOperator.js';
-export { ProcurementContract } from './objects/ProcurementContract.js';
-export { RemediationPlan } from './objects/RemediationPlan.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Iso3166JpnJftcConceptNode } from './objects/Iso3166JpnJftcConceptNode.js';
+export { Iso3166JpnJftcCrosswalkEdge } from './objects/Iso3166JpnJftcCrosswalkEdge.js';
+export { Iso3166JpnJftcReceipt } from './objects/Iso3166JpnJftcReceipt.js';
+export { Iso3166JpnJftcSchemeEntry } from './objects/Iso3166JpnJftcSchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
